@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-wide {
+  animation: marquee-left 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right-wide {
+  animation: marquee-right 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-wide-alt {
+  animation: marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-up {
+  animation: marquee-up 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-down {
+  animation: marquee-down 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-up-slow {
+  animation: marquee-up 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-down-slow {
+  animation: marquee-down 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-left-wide,
+.marquee-pause:hover .animate-marquee-right-wide,
+.marquee-pause:hover .animate-marquee-left-wide-alt,
+.marquee-pause:hover .animate-marquee-left-slow,
+.marquee-pause-col:hover > .animate-marquee-up,
+.marquee-pause-col:hover > .animate-marquee-down,
+.marquee-pause-col:hover > .animate-marquee-up-slow,
+.marquee-pause-col:hover > .animate-marquee-down-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-left-wide,
+  .animate-marquee-right-wide,
+  .animate-marquee-left-wide-alt,
+  .animate-marquee-left-slow,
+  .animate-marquee-up,
+  .animate-marquee-down,
+  .animate-marquee-up-slow,
+  .animate-marquee-down-slow {
+    animation: none;
+  }
+}

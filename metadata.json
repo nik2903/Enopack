@@ -1,0 +1,6 @@
+{
+  "name": "Enopeck Seals Industries",
+  "description": "Manufacturer and global exporter of ISO 17712 high-security container bolt seals, UHF RFID e-seals, cable wire seals, and tamper-evident strip seals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
