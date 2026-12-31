@@ -163,13 +163,13 @@ export function TestimonialsWall() {
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 h-full">
+        <div className="pointer-events-none select-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 h-full">
           {COLUMNS.map((col, colIdx) => {
             const looped = [...col.items, ...col.items];
             return (
               <div
                 key={`col-${colIdx}`}
-                className={`marquee-pause-col h-full overflow-hidden ${
+                className={`h-full overflow-hidden ${
                   colIdx >= 2 ? 'hidden lg:block' : colIdx === 1 ? 'hidden sm:block' : 'block'
                 }`}
               >
@@ -177,7 +177,7 @@ export function TestimonialsWall() {
                   {looped.map((item, itemIdx) => (
                     <article
                       key={`${colIdx}-${item.name}-${itemIdx}`}
-                      className="rounded-xl bg-[#1A1D24] border border-white/10 p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:border-white/20 transition-colors"
+                      className="rounded-xl bg-[#1A1D24] border border-white/10 p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
                     >
                       <div className="space-y-2">
                         <span

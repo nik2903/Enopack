@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Plus } from 'lucide-react';
+import { ArrowRight, Check, Images, Plus } from 'lucide-react';
 import type { SealProduct } from '../data/catalog';
 import { SealVisual } from './SealVisual';
 
@@ -15,6 +15,8 @@ export function ProductCard({
   onInspect,
   onToggleQuote,
 }: ProductCardProps) {
+  const photoCount = product.images && product.images.length > 1 ? product.images.length : 0;
+
   return (
     <article className="group relative h-[320px] sm:h-[340px] w-full rounded-xl overflow-hidden bg-white border border-neutral-200/90 transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-[#B9181F] focus-within:ring-offset-2 focus-within:ring-offset-[#ECEEF1]">
       {/* Accessible full-card hit target to open the full specification sheet */}
@@ -29,6 +31,15 @@ export function ProductCard({
       <div className="h-full flex flex-col">
         <div className="relative h-[74%] w-full overflow-hidden bg-[#F5F6F7]">
           <SealVisual product={product} className="w-full h-full" />
+          {photoCount > 0 && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#111318]/75 text-white font-mono text-[10.5px] tabular-nums backdrop-blur-[2px]"
+            >
+              <Images className="w-3 h-3" />
+              {photoCount}
+            </span>
+          )}
         </div>
 
         <div className="flex-1 px-5 py-3.5 bg-white flex items-center justify-between gap-3">
@@ -52,13 +63,66 @@ export function ProductCard({
           <h3 className="font-display text-xl font-bold tracking-tight text-white leading-snug">
             {product.name}
           </h3>
-          <div className="my-3.5 h-px w-full bg-white/40" />
-          <p className="text-[13.5px] leading-relaxed text-white/95 line-clamp-5">
-            {product.summary}
-          </p>
-          <p className="mt-3 font-mono text-[11px] text-white/90 tabular-nums truncate">
-            {product.code} · {product.tensileStrength} · {product.dimensions.split('·')[0].trim()}
-          </p>
+          <div className="my-2.5 h-px w-full bg-white/40" />
+          {product.logo || product.moq || product.length || product.size || product.applicationText ? (
+            <dl className="space-y-1 text-[11.5px] leading-snug text-white/95">
+              <div className="flex gap-1.5">
+                <dt className="font-semibold text-white shrink-0">Description:</dt>
+                <dd className="text-white/95 truncate">{product.name}</dd>
+              </div>
+              {product.length && (
+                <div className="flex gap-1.5">
+                  <dt className="font-semibold text-white shrink-0">Length:</dt>
+                  <dd className="text-white/95 truncate">{product.length}</dd>
+                </div>
+              )}
+              {product.size && (
+                <div className="flex gap-1.5">
+                  <dt className="font-semibold text-white shrink-0">Size:</dt>
+                  <dd className="text-white/95 truncate">{product.size}</dd>
+                </div>
+              )}
+              <div className="flex gap-1.5">
+                <dt className="font-semibold text-white shrink-0">Color:</dt>
+                <dd className="text-white/95 truncate">{product.colors.join(', ')}</dd>
+              </div>
+              {product.logo && (
+                <div className="flex gap-1.5">
+                  <dt className="font-semibold text-white shrink-0">Logo:</dt>
+                  <dd className="text-white/95 truncate">{product.logo}</dd>
+                </div>
+              )}
+              <div className="flex gap-1.5">
+                <dt className="font-semibold text-white shrink-0">Serial No:</dt>
+                <dd className="text-white/95 truncate">{product.serialization}</dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-semibold text-white shrink-0">Material:</dt>
+                <dd className="text-white/95 truncate">{product.material}</dd>
+              </div>
+              {product.moq && (
+                <div className="flex gap-1.5">
+                  <dt className="font-semibold text-white shrink-0">Min. Qty:</dt>
+                  <dd className="font-mono font-semibold text-white">{product.moq}</dd>
+                </div>
+              )}
+              {product.applicationText && (
+                <div className="flex gap-1.5">
+                  <dt className="font-semibold text-white shrink-0">Application:</dt>
+                  <dd className="text-white/95 line-clamp-1">{product.applicationText}</dd>
+                </div>
+              )}
+            </dl>
+          ) : (
+            <>
+              <p className="text-[13.5px] leading-relaxed text-white/95 line-clamp-5">
+                {product.summary}
+              </p>
+              <p className="mt-3 font-mono text-[11px] text-white/90 tabular-nums truncate">
+                {product.code} · {product.tensileStrength} · {product.dimensions.split('·')[0].trim()}
+              </p>
+            </>
+          )}
         </div>
 
         <div className="pt-3 flex items-center justify-between gap-3 text-xs font-semibold text-white">

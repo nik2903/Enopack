@@ -23,7 +23,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'What tensile, shear, bending, and impact tests separate genuine high-security container bolts from ordinary transit locks.',
     date: '14 Dec 2026',
     readTime: '4 min read',
-    image: '/src/assets/images/product_bolt_seal_1796469890927.jpg',
+    image: '/src/assets/images/seal_container_bolt_new_1.jpg',
     imageAlt: 'ISO 17712 high-security container bolt seals',
     keyPoints: [
       'Clause 5 requires accredited mechanical strength testing including tensile pull, shear, bending, and impact resistance.',
@@ -44,7 +44,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Learn how EPC Class 1 Gen2 electronic seals streamline factory stuffing, manifest binding, and contactless gantry reads.',
     date: '08 Dec 2026',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_enopeck_rfid_port_1797836738869.jpg',
+    image: '/src/assets/images/real_hero_rfid_port.webp',
     imageAlt: 'Automated maritime port container gantry terminal',
     keyPoints: [
       '865–867 MHz UHF frequency enables rapid contactless scanning up to 6.0 meters at port and ICD gates.',
@@ -65,7 +65,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Matching aluminium cap seals, fibre drum locks, and pull-tight plastic strips to GDP and cold-chain compliance audits.',
     date: '02 Dec 2026',
     readTime: '4 min read',
-    image: '/src/assets/images/ind_pharma_api_1797837422928.jpg',
+    image: '/src/assets/images/real_ind_pharma.webp',
     imageAlt: 'Pharmaceutical API manufacturing and drum handling',
     keyPoints: [
       'Choose non-corrosive aluminium cap seals or food-grade polypropylene strips to avoid contamination risk.',
@@ -86,7 +86,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'A practical side-by-side selection guide for tankers, box trucks, courier totes, rail wagons, and export valves.',
     date: '25 Nov 2026',
     readTime: '3 min read',
-    image: '/src/assets/images/product_cable_seal_1796469890055.jpg',
+    image: '/src/assets/images/seal_rope_c_new_1.jpg',
     imageAlt: 'Braided steel cable wire security seals',
     keyPoints: [
       'Use plastic pull-tight strip seals for high-volume courier bags, cash totes, dairy crates, and light tanker hatches.',

@@ -122,13 +122,15 @@ export function IndustryCarousel({ onSelectIndustry }: IndustryCarouselProps) {
                       <img
                         src={sector.image}
                         alt={sector.title}
+                        width={720}
+                        height={540}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [sector.index]: true }))
                         }
-                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-xs text-neutral-500 px-4 text-center">

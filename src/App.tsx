@@ -106,7 +106,7 @@ const SHOWCASE_PANELS = [
       'ENP-RF-865 electronic container bolts and Gen2 cable seals built for Indian customs self-sealing and 6.0 m port gantry reads.',
     metric: '865–867 MHz · 6.0 m Read',
     ctaLabel: 'Explore RFID E-Seals',
-    image: '/src/assets/images/product_rfid_eseal_1796469889628.jpg',
+    image: '/src/assets/images/showcase_rfid_bolt.webp',
     imageAlt: 'Enopeck ENP-RF-865 UHF RFID electronic container bolt seal',
     href: '#eseals',
   },
@@ -118,7 +118,7 @@ const SHOWCASE_PANELS = [
       'Carbon-steel container bolts, bar locks, and heavy-duty padlock systems tested for ocean freight and bonded cargo.',
     metric: 'ISO 17712:2013 H-Class',
     ctaLabel: 'Browse Bolt & Barrier',
-    image: '/src/assets/images/product_bolt_seal_1796469890927.jpg',
+    image: '/src/assets/images/showcase_container_bolt.webp',
     imageAlt: 'ISO 17712 high-security container bolt seals',
     href: '#products',
   },
@@ -130,7 +130,7 @@ const SHOWCASE_PANELS = [
       'Laser-serialized pull-tight strips, jumbo seals, aluminium cap seals, and energy meter locks for Pharma, Dairy & Utilities.',
     metric: 'Custom Serial & Barcode',
     ctaLabel: 'Browse Plastic & Strip',
-    image: '/src/assets/images/product_plastic_strip_seal_1796469890841.jpg',
+    image: '/src/assets/images/showcase_strip_seals.webp',
     imageAlt: 'Color-coded serialized plastic pull-tight strip seals',
     href: '#products-strip',
   },
@@ -668,48 +668,54 @@ export default function App() {
                       })}
                     </div>
 
-                    {/* Right: Animated editorial stage preview */}
+                    {/* Right: Crisp studio showcase stage with full-scale real product photos */}
                     <div className="lg:col-span-7">
-                      <div className="relative h-full min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-[#111318] border border-neutral-200 shadow-[0_20px_48px_rgba(17,19,24,0.12)] flex flex-col justify-end">
-                        <AnimatePresence mode="wait">
-                          <motion.div
-                            key={activePanel.index}
-                            initial={{ opacity: 0.25, scale: 1.03 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="absolute inset-0"
-                          >
-                            {!failedImages[`panel-${activePanel.index}`] ? (
-                              <img
-                                src={activePanel.image}
-                                alt={activePanel.imageAlt}
-                                loading="lazy"
-                                decoding="async"
-                                referrerPolicy="no-referrer"
-                                onError={() => markImageFailed(`panel-${activePanel.index}`)}
-                                className="w-full h-full object-cover object-center"
-                              />
-                            ) : (
-                              <div className="w-full h-full bg-[#1A1D24]" />
-                            )}
-                          </motion.div>
-                        </AnimatePresence>
+                      <div className="relative h-full rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-[0_18px_44px_rgba(17,19,24,0.09)] flex flex-col justify-between">
+                        <div className="relative aspect-[16/10] sm:aspect-auto sm:flex-1 sm:min-h-[290px] lg:min-h-[320px] bg-white overflow-hidden">
+                          {/* Subtle top-left product index badge */}
+                          <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F5F7]/90 border border-neutral-200/80 text-[11px] font-display font-semibold text-[#111318] tabular-nums">
+                            <span className="text-[#D91E26]">{activePanel.index}</span>
+                            <span className="text-neutral-400">·</span>
+                            <span>{activePanel.tag}</span>
+                          </div>
 
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t from-[#111318]/92 via-[#111318]/35 to-transparent pointer-events-none"
-                          aria-hidden="true"
-                        />
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={activePanel.index}
+                              initial={{ opacity: 0.25, scale: 1.02 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                              className="absolute inset-0 flex items-center justify-center pt-10 pb-2 px-2 sm:pt-10 sm:pb-4 sm:px-5"
+                            >
+                              {!failedImages[`panel-${activePanel.index}`] ? (
+                                <img
+                                  src={activePanel.image}
+                                  alt={activePanel.imageAlt}
+                                  width={960}
+                                  height={600}
+                                  loading="lazy"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  onError={() => markImageFailed(`panel-${activePanel.index}`)}
+                                  className="w-full h-full object-contain"
+                                />
+                              ) : (
+                                <div className="w-full h-full bg-neutral-100 rounded-xl" />
+                              )}
+                            </motion.div>
+                          </AnimatePresence>
+                        </div>
 
-                        <div className="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                        <div className="relative z-10 bg-[#111318] border-t-2 border-[#D91E26] px-5 py-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
                           <div className="max-w-lg space-y-2">
-                            <span className="inline-block font-mono text-[11px] font-semibold tracking-wider uppercase text-[#FF5A60] bg-[#111318]/80 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-md">
+                            <span className="inline-block font-display text-[11px] font-semibold tracking-wide uppercase text-[#FF6B70] bg-white/[0.08] border border-white/15 px-2.5 py-1 rounded-md tabular-nums">
                               {activePanel.metric}
                             </span>
-                            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+                            <h3 className="font-display text-[22px] sm:text-[28px] font-bold tracking-tight text-white leading-[1.15]">
                               {activePanel.title}
                             </h3>
-                            <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                            <p className="text-[13px] sm:text-sm text-neutral-300 leading-relaxed">
                               {activePanel.description}
                             </p>
                           </div>
@@ -717,7 +723,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handlePanelNavigate(activePanel.href)}
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#D91E26] hover:bg-[#B9181F] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#D91E26] hover:bg-[#B9181F] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             {activePanel.ctaLabel}
                             <ArrowRight className="w-4 h-4" />
@@ -748,13 +754,15 @@ export default function App() {
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-200 bg-white shadow-[0_14px_34px_rgba(17,19,24,0.06)]">
                     {!failedImages['rfid-split'] ? (
                       <img
-                        src="/src/assets/images/product_rfid_eseal_1796469889628.jpg"
+                        src="/src/assets/images/showcase_rfid_bolt.webp"
                         alt="Enopeck ENP-RF-865 UHF RFID electronic container bolt seal"
+                        width={960}
+                        height={600}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => markImageFailed('rfid-split')}
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-contain p-2 sm:p-4 bg-white"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-sm text-neutral-500">
@@ -1028,61 +1036,110 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Mobile Category Dropdown (< lg) */}
-                  <div className="mt-6 lg:hidden">
-                    <label htmlFor="mobile-industry-select" className="block text-xs font-medium text-neutral-700 mb-1.5">
-                      Switch Industry Category (1–16)
-                    </label>
+                  {/* Mobile Category Switcher (< lg): clean dropdown + quick-tap scrollable chips */}
+                  <div className="mt-6 lg:hidden space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="mobile-industry-select"
+                        className="text-xs font-bold uppercase tracking-wider text-[#111318]"
+                      >
+                        Industry Categories
+                      </label>
+                      <span className="font-mono text-[11px] font-semibold text-[#B9181F] tabular-nums">
+                        16 Sectors
+                      </span>
+                    </div>
                     <select
                       id="mobile-industry-select"
                       value={activeIndustry}
                       onChange={(e) => {
                         switchCatalogIndustry(e.target.value as IndustryVertical);
                       }}
-                      className="w-full px-3 py-2.5 text-sm font-medium bg-white border border-neutral-300 rounded-md text-neutral-900 focus:outline-none focus:border-[#B9181F] focus:ring-1 focus:ring-[#B9181F]"
+                      className="w-full px-3.5 py-3 text-sm font-semibold bg-white border border-neutral-300 rounded-xl text-[#111318] shadow-xs focus:outline-none focus:border-[#D91E26] focus:ring-2 focus:ring-[#D91E26]/20"
                     >
                       {INDUSTRY_VERTICALS.map((vertical, idx) => {
                         const count = getProductsForIndustry(vertical).length;
                         return (
                           <option key={vertical} value={vertical}>
-                            {idx === 0 ? `All Categories (${count})` : `${idx}. ${vertical} (${count})`}
+                            {idx === 0 ? `All Seal Models (${count})` : `${String(idx).padStart(2, '0')}. ${vertical} (${count})`}
                           </option>
                         );
                       })}
                     </select>
                   </div>
 
-                  <div className="mt-8 flex flex-col lg:flex-row gap-8 items-start">
-                    {/* Left Desktop Sidebar: Clean 1–16 Industry Directory */}
+                  <div className="mt-7 lg:mt-8 flex flex-col lg:flex-row gap-7 lg:gap-8 items-start">
+                    {/* Left Desktop Sidebar: Modern High-Contrast 1–16 Industry Directory */}
                     <aside
                       aria-label="Industry categories"
-                      className="hidden lg:block w-72 shrink-0 bg-white border border-neutral-300/80 rounded-xl overflow-hidden sticky top-28"
+                      className="hidden lg:block w-[312px] shrink-0 bg-white border border-neutral-200/90 rounded-2xl shadow-[0_10px_30px_rgba(17,19,24,0.06)] overflow-hidden sticky top-28"
                     >
-                      <div className="px-4 py-3 border-b border-neutral-200 bg-[#F4F5F7] flex items-center justify-between">
-                        <span className="text-xs font-semibold text-[#111318]">Industry Categories</span>
-                        <span className="font-mono text-[11px] text-neutral-500 tabular-nums">16</span>
+                      <div className="px-5 py-4 bg-[#111318] text-white flex items-center justify-between border-b-2 border-[#D91E26]">
+                        <span className="font-display text-[13.5px] font-bold tracking-tight">
+                          Industry Categories
+                        </span>
+                        <span className="font-display text-[11px] font-bold min-w-[28px] text-center px-2 py-0.5 rounded-md bg-white/14 text-white tabular-nums">
+                          16
+                        </span>
                       </div>
-                      <nav className="divide-y divide-neutral-100 max-h-[70vh] overflow-y-auto">
+                      <nav className="enp-slim-scroll p-2 space-y-0.5 max-h-[calc(100vh-11rem)] overflow-y-auto">
                         {INDUSTRY_VERTICALS.map((vertical, idx) => {
                           const isActive = activeIndustry === vertical;
                           const count = getProductsForIndustry(vertical).length;
+                          const num = String(idx).padStart(2, '0');
                           return (
                             <button
                               key={vertical}
                               type="button"
                               onClick={() => switchCatalogIndustry(vertical)}
-                              className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ${
+                              aria-current={isActive ? 'true' : undefined}
+                              className={`group relative w-full px-3.5 py-2 text-left flex items-center justify-between gap-2.5 rounded-xl transition-all duration-150 cursor-pointer ${
                                 isActive
-                                  ? 'bg-[#111318] text-white font-semibold'
-                                  : 'text-neutral-700 hover:bg-neutral-100 hover:text-[#111318]'
+                                  ? 'bg-[#111318] text-white shadow-sm'
+                                  : 'text-[#1F2430] hover:bg-[#F3F4F6] hover:text-[#111318]'
                               }`}
                             >
-                              <span className="truncate">
-                                {idx === 0 ? 'All Seal Models' : `${String(idx).padStart(2, '0')}. ${vertical}`}
+                              {isActive && (
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#D91E26]"
+                                />
+                              )}
+                              <span className="flex items-start gap-2.5 min-w-0">
+                                {idx === 0 ? (
+                                  <span
+                                    className={`text-[13px] font-bold leading-snug ${
+                                      isActive ? 'text-white' : 'text-[#111318]'
+                                    }`}
+                                  >
+                                    All Seal Models
+                                  </span>
+                                ) : (
+                                  <>
+                                    <span
+                                      className={`font-display text-[11.5px] font-bold tabular-nums leading-[1.4] pt-[1px] min-w-[20px] shrink-0 ${
+                                        isActive
+                                          ? 'text-[#FF5A60]'
+                                          : 'text-neutral-500 group-hover:text-[#B9181F]'
+                                      }`}
+                                    >
+                                      {num}
+                                    </span>
+                                    <span
+                                      className={`text-[13px] leading-snug ${
+                                        isActive ? 'font-semibold text-white' : 'font-medium text-[#1F2430]'
+                                      }`}
+                                    >
+                                      {vertical}
+                                    </span>
+                                  </>
+                                )}
                               </span>
                               <span
-                                className={`font-mono tabular-nums text-[11px] shrink-0 ${
-                                  isActive ? 'text-[#FF5A60]' : 'text-neutral-400'
+                                className={`font-display tabular-nums text-[11.5px] font-bold min-w-[30px] text-center px-2 py-0.5 rounded-md shrink-0 transition-colors ${
+                                  isActive
+                                    ? 'bg-[#D91E26] text-white'
+                                    : 'bg-[#F0F1F4] text-[#374151] group-hover:bg-white group-hover:text-[#111318]'
                                 }`}
                               >
                                 {count}

@@ -99,12 +99,12 @@ export function ClientLogoMarquee() {
           Trusted by supply-chain operators across 16 verticals
         </h2>
         <p className="mt-2 text-xs sm:text-sm text-neutral-500">
-          Serving leading enterprises across India &amp; international markets · Hover to pause
+          Serving leading enterprises across India &amp; international markets
         </p>
       </div>
 
-      {/* Two staggered horizontal rows both scrolling right -> left with soft white edge fades */}
-      <div className="relative marquee-pause space-y-5 sm:space-y-6">
+      {/* Two staggered horizontal rows continuously scrolling in opposite directions */}
+      <div className="relative pointer-events-none select-none space-y-5 sm:space-y-6">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-white to-transparent z-10"
           aria-hidden="true"
@@ -119,7 +119,7 @@ export function ClientLogoMarquee() {
           {rowOneLoop.map((client, idx) => (
             <div
               key={`r1-${client.name}-${idx}`}
-              className="mx-3.5 sm:mx-5 flex items-center justify-center w-[176px] sm:w-[200px] h-[74px] sm:h-[80px] px-4 rounded-xl border border-neutral-200/80 bg-white hover:border-[#D91E26]/35 hover:shadow-[0_8px_22px_rgba(17,19,24,0.06)] transition-all"
+              className="mx-3.5 sm:mx-5 flex items-center justify-center w-[176px] sm:w-[200px] h-[74px] sm:h-[80px] px-4 rounded-xl border border-neutral-200/80 bg-white"
             >
               <ClientLogoBadge client={client} />
             </div>
@@ -131,7 +131,7 @@ export function ClientLogoMarquee() {
           {rowTwoLoop.map((client, idx) => (
             <div
               key={`r2-${client.name}-${idx}`}
-              className="mx-3.5 sm:mx-5 flex items-center justify-center w-[176px] sm:w-[200px] h-[74px] sm:h-[80px] px-4 rounded-xl border border-neutral-200/80 bg-white hover:border-[#D91E26]/35 hover:shadow-[0_8px_22px_rgba(17,19,24,0.06)] transition-all"
+              className="mx-3.5 sm:mx-5 flex items-center justify-center w-[176px] sm:w-[200px] h-[74px] sm:h-[80px] px-4 rounded-xl border border-neutral-200/80 bg-white"
             >
               <ClientLogoBadge client={client} />
             </div>

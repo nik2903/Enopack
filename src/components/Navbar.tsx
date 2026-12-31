@@ -22,6 +22,7 @@ const HOME_SCROLL_SECTIONS: { id: string; key: NavKey }[] = [
 
 export function Navbar({
   activeView,
+  quoteCount = 0,
   onNavigateHome,
   onNavigateSection,
   onOpenCatalog,
@@ -157,7 +158,7 @@ export function Navbar({
               onClick={onRequestQuote}
               className="group hidden sm:inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-2.5 text-[13px] lg:text-[13.5px] font-semibold text-white bg-[#D91E26] hover:bg-[#B9181F] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A60]"
             >
-              <span>Request Quote</span>
+              <span>{quoteCount > 0 ? `Request Quote (${quoteCount})` : 'Request Quote'}</span>
               <ArrowRight
                 className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -257,7 +258,7 @@ export function Navbar({
                   }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-[#D91E26] hover:bg-[#B9181F] rounded-xl transition-colors cursor-pointer"
                 >
-                  <span>Request Quote</span>
+                  <span>{quoteCount > 0 ? `Request Quote (${quoteCount})` : 'Request Quote'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>

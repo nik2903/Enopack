@@ -66,8 +66,8 @@ export function AboutSection({ onOpenCatalog, onRequestQuote }: AboutSectionProp
               <div className="aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/4.2] w-full bg-[#E9ECEF]">
                 {!imgError ? (
                   <img
-                    src="/src/assets/images/hero_security_seals_1796469890248.jpg"
-                    alt="Enopeck certified tamper-evident security seals manufacturing showcase"
+                    src="/src/assets/images/real_hero_plant.webp"
+                    alt="Precision automated industrial manufacturing line at Enopeck Seals Industries"
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
